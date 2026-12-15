@@ -35,21 +35,21 @@ jobs:
 
       - name: Verify Docker Image
         run: |
-          docker image inspect $IMAGE_NAME:$IMAGE_TAG > /dev/null
-          docker images $IMAGE_NAME
+          docker image inspect "$IMAGE_NAME:$IMAGE_TAG" > /dev/null
+          docker images "$IMAGE_NAME"
 
       - name: Test ML Model Inside Container
-        run: docker run --rm $IMAGE_NAME:$IMAGE_TAG python test_model.py
+        run: docker run --rm "$IMAGE_NAME:$IMAGE_TAG" python test_model.py
 
       - name: Run Application Container
         run: |
           docker run -d -p 8501:8501 \
-            --name test-container $IMAGE_NAME:$IMAGE_TAG
+            --name test-container "$IMAGE_NAME:$IMAGE_TAG"
 
       - name: Application Health Check
         run: |
           for i in $(seq 1 30); do
-            if curl -fs $HEALTH_URL | grep -q "ok"; then
+            if curl -fs "$HEALTH_URL" | grep -q "ok"; then
               echo "Application is running and healthy."
               exit 0
             fi
